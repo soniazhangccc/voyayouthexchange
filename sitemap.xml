@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<!-- Replace YOUR-DOMAIN with the final registered domain before publishing. -->
+  <url><loc>https://YOUR-DOMAIN/index.html</loc><xhtml:link rel="alternate" hreflang="zh-CN" href="https://YOUR-DOMAIN/index.html"/><xhtml:link rel="alternate" hreflang="en" href="https://YOUR-DOMAIN/index-en.html"/></url>
+  <url><loc>https://YOUR-DOMAIN/index-en.html</loc><xhtml:link rel="alternate" hreflang="zh-CN" href="https://YOUR-DOMAIN/index.html"/><xhtml:link rel="alternate" hreflang="en" href="https://YOUR-DOMAIN/index-en.html"/></url>
+  <url><loc>https://YOUR-DOMAIN/swt.html</loc><xhtml:link rel="alternate" hreflang="zh-CN" href="https://YOUR-DOMAIN/swt.html"/><xhtml:link rel="alternate" hreflang="en" href="https://YOUR-DOMAIN/swt-en.html"/></url>
+  <url><loc>https://YOUR-DOMAIN/swt-en.html</loc><xhtml:link rel="alternate" hreflang="zh-CN" href="https://YOUR-DOMAIN/swt.html"/><xhtml:link rel="alternate" hreflang="en" href="https://YOUR-DOMAIN/swt-en.html"/></url>
+  <url><loc>https://YOUR-DOMAIN/itp.html</loc><xhtml:link rel="alternate" hreflang="zh-CN" href="https://YOUR-DOMAIN/itp.html"/><xhtml:link rel="alternate" hreflang="en" href="https://YOUR-DOMAIN/itp-en.html"/></url>
+  <url><loc>https://YOUR-DOMAIN/itp-en.html</loc><xhtml:link rel="alternate" hreflang="zh-CN" href="https://YOUR-DOMAIN/itp.html"/><xhtml:link rel="alternate" hreflang="en" href="https://YOUR-DOMAIN/itp-en.html"/></url>
+  <url><loc>https://YOUR-DOMAIN/camp.html</loc><xhtml:link rel="alternate" hreflang="zh-CN" href="https://YOUR-DOMAIN/camp.html"/><xhtml:link rel="alternate" hreflang="en" href="https://YOUR-DOMAIN/camp-en.html"/></url>
+  <url><loc>https://YOUR-DOMAIN/camp-en.html</loc><xhtml:link rel="alternate" hreflang="zh-CN" href="https://YOUR-DOMAIN/camp.html"/><xhtml:link rel="alternate" hreflang="en" href="https://YOUR-DOMAIN/camp-en.html"/></url>
+</urlset>
