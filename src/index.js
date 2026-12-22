@@ -79,7 +79,16 @@ async function submitInquiry(request, env) {
       text
     });
     return jsonResponse({ success: true });
-  } catch {
+  } catch (error) {
+    const detail = String(error?.message || 'unknown')
+      .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[email]')
+      .replace(/\+?\d[\d\s().-]{5,}\d/g, '[phone]')
+      .slice(0, 160);
+    console.error('inquiry_email_send_failed', {
+      name: error instanceof Error ? error.name : 'UnknownError',
+      code: typeof error?.code === 'string' ? error.code : null,
+      detail
+    });
     return jsonResponse({ success: false, error: 'email_not_sent' }, 502);
   }
 }
