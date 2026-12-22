@@ -2,7 +2,7 @@ const RECIPIENTS = [
   'sonia@voyayouthexchange.com',
   'eric@voyayouthexchange.com'
 ];
-const SENDER = 'website@voyayouthexchange.com';
+const SENDER = 'website@mail.voyayouthexchange.com';
 const EMAIL_API = 'https://api.cloudflare.com/client/v4/accounts';
 
 function reply(body, status = 200) {
