@@ -50,8 +50,8 @@ document.addEventListener('DOMContentLoaded', () => {
         form.reset();
         note.classList.remove('is-error');
         note.textContent = document.documentElement.lang.toLowerCase().startsWith('en')
-          ? 'Your inquiry has been submitted. Voya’s program consultation team will contact you.'
-          : '咨询已提交，Voya 项目咨询团队会尽快联系你。';
+          ? 'Inquiry submitted. Thank you for contacting Voya.'
+          : '咨询信息已提交，感谢联系 Voya。';
       } catch {
         note.classList.add('is-error');
         note.textContent = document.documentElement.lang.toLowerCase().startsWith('en')
