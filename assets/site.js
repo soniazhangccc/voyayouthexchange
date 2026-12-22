@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const destinations = {
     'new-york': {
-      zh: { title: 'New York City', region: '纽约州 · 城市与文化', lead: '一座由不同街区共同写成的城市，艺术、建筑与各地风味在日常生活里自然相遇。', history: '纽约从重要港口成长为移民汇聚的国际都市。城市天际线不断变化，而街区的多元面貌至今仍讲述着人们迁徙、相遇与扎根的故事。', culture: '可以在博物馆与剧院感受艺术，也可以沿着社区街道发现小店、咖啡馆和来自世界各地的餐桌。这里适合放慢脚步，按街区认识城市。', sights: ['中央公园', '大都会艺术博物馆', '布鲁克林大桥', '切尔西市场与周边街区'] },
+      zh: { title: 'New York City', region: '纽约州 · 城市与文化', lead: '一座由不同街区共同写成的城市，艺术、建筑和各地风味在日常生活里自然相遇。', history: '纽约从重要港口成长为移民汇聚的国际都市。城市天际线不断变化，而街区的多元面貌至今仍讲述着人们迁徙、相遇与扎根的故事。', culture: '可以在博物馆与剧院感受艺术，也可以沿着社区街道发现小店、咖啡馆和来自世界各地的餐桌。这里适合放慢脚步，按街区认识城市。', sights: ['中央公园', '大都会艺术博物馆', '布鲁克林大桥', '切尔西市场与周边街区'] },
       en: { title: 'New York City', region: 'New York · City & culture', lead: 'A city shaped by distinct neighborhoods, where art, architecture, and flavors from around the world meet in everyday life.', history: 'New York grew from an important harbor into a global city shaped by generations of newcomers. Its skyline keeps changing, while neighborhood streets continue to tell stories of arrival, exchange, and belonging.', culture: 'Spend time in museums and theaters, or wander into independent shops, cafés, and kitchens from across the world. New York is best discovered one neighborhood at a time.', sights: ['Central Park', 'The Metropolitan Museum of Art', 'Brooklyn Bridge', 'Chelsea Market and nearby streets'] }
     },
     washington: {
@@ -116,3 +116,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
+
+/* Baidu link submission */
+(function () {
+  var bp = document.createElement('script');
+  var curProtocol = window.location.protocol.split(':')[0];
+  if (curProtocol === 'https') {
+    bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+  } else {
+    bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+  }
+  var s = document.getElementsByTagName('script')[0];
+  if (s && s.parentNode) s.parentNode.insertBefore(bp, s);
+})();
