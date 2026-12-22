@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "voyayouthexchange",
+  "main": "./src/index.js",
+  "compatibility_date": "2026-12-22",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api", "/api/*"]
+  },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_destination_addresses": [
+        "sonia@voyayouthexchange.com",
+        "eric@voyayouthexchange.com"
+      ],
+      "allowed_sender_addresses": [
+        "website@mail.voyayouthexchange.com"
+      ]
+    }
+  ]
+}

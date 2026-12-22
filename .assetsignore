@@ -1,0 +1,9 @@
+.git/**
+node_modules/**
+.DS_Store
+CNAME
+README.md
+src/**
+functions/**
+wrangler.jsonc
+.assetsignore
