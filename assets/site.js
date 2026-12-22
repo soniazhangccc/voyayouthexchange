@@ -13,6 +13,57 @@ document.addEventListener('DOMContentLoaded', () => {
     }));
   }
 
+  document.querySelectorAll('[data-inquiry-form]').forEach((form) => {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const values = new FormData(form);
+      const email = String(values.get('email') || '').trim();
+      const phone = String(values.get('phone') || '').trim();
+      const message = String(values.get('message') || '').trim();
+      const note = form.querySelector('.inquiry-form-note');
+      const submit = form.querySelector('[type="submit"]');
+      const emailField = form.elements.namedItem('email');
+      const phoneField = form.elements.namedItem('phone');
+      if (!email || !phone) {
+        note.classList.add('is-error');
+        note.textContent = document.documentElement.lang.toLowerCase().startsWith('en')
+          ? 'Please provide both your email address and phone number.'
+          : '请同时填写邮箱和手机号，才能提交咨询。';
+        (!email ? emailField : phoneField).focus();
+        return;
+      }
+      emailField.removeAttribute('aria-invalid');
+      phoneField.removeAttribute('aria-invalid');
+      note.classList.remove('is-error');
+      submit.disabled = true;
+      submit.setAttribute('aria-busy', 'true');
+      note.textContent = document.documentElement.lang.toLowerCase().startsWith('en') ? 'Sending your inquiry…' : '正在提交咨询…';
+      try {
+        const response = await fetch('/api/inquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ email, phone, message, website: String(values.get('website') || '') })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result.success) throw new Error(result.error || 'send_failed');
+        form.reset();
+        note.classList.remove('is-error');
+        note.textContent = document.documentElement.lang.toLowerCase().startsWith('en')
+          ? 'Your inquiry has been submitted. Voya’s program consultation team will contact you.'
+          : '咨询已提交，Voya 项目咨询团队会尽快联系你。';
+      } catch {
+        note.classList.add('is-error');
+        note.textContent = document.documentElement.lang.toLowerCase().startsWith('en')
+          ? 'We could not send your inquiry right now. Please try again or use the contact details on this page.'
+          : '暂时未能提交，请稍后重试，或使用本页列出的联系方式联系团队。';
+      } finally {
+        submit.disabled = false;
+        submit.removeAttribute('aria-busy');
+      }
+    });
+  });
+
   const modal = document.querySelector('#destination-modal');
   if (!modal) return;
   const closeButton = modal.querySelector('.destination-modal-close');
