@@ -3,12 +3,27 @@ const RECIPIENTS = [
   'eric@voyayouthexchange.com'
 ];
 const SENDER = 'website@mail.voyayouthexchange.com';
+const ALLOWED_ORIGINS = new Set([
+  'https://voyayouthexchange.com',
+  'https://www.voyayouthexchange.com',
+  'https://api.voyayouthexchange.com',
+  'https://voyayouthexchange.soniazhang777.workers.dev'
+]);
 
-function jsonResponse(body, status = 200) {
-  return Response.json(body, {
-    status,
-    headers: { 'Cache-Control': 'no-store' }
-  });
+function corsHeaders(origin, requestOrigin) {
+  const headers = { 'Cache-Control': 'no-store', 'Vary': 'Origin' };
+  const allowed = origin && (ALLOWED_ORIGINS.has(origin) || origin === requestOrigin);
+  if (allowed) {
+    headers['Access-Control-Allow-Origin'] = origin;
+    headers['Access-Control-Allow-Methods'] = 'POST, OPTIONS';
+    headers['Access-Control-Allow-Headers'] = 'Content-Type';
+  }
+  return { headers, allowed: Boolean(allowed) };
+}
+
+function jsonResponse(body, status, origin, requestOrigin) {
+  const { headers } = corsHeaders(origin, requestOrigin);
+  return Response.json(body, { status, headers });
 }
 
 function validEmail(value) {
@@ -20,27 +35,25 @@ function validPhone(value) {
   return /^[+()0-9 .-]{6,30}$/.test(value) && digits.length >= 7 && digits.length <= 15;
 }
 
-async function submitInquiry(request, env) {
-  const requestUrl = new URL(request.url);
-  const origin = request.headers.get('Origin');
-  if (origin && origin !== requestUrl.origin) {
-    return jsonResponse({ success: false, error: 'invalid_origin' }, 403);
+async function submitInquiry(request, env, origin, requestOrigin) {
+  if (origin && !(ALLOWED_ORIGINS.has(origin) || origin === requestOrigin)) {
+    return jsonResponse({ success: false, error: 'invalid_origin' }, 403, origin, requestOrigin);
   }
 
   const contentLength = Number(request.headers.get('Content-Length') || 0);
   if (contentLength > 10000) {
-    return jsonResponse({ success: false, error: 'request_too_large' }, 413);
+    return jsonResponse({ success: false, error: 'request_too_large' }, 413, origin, requestOrigin);
   }
 
   let data;
   try {
     const raw = await request.text();
     if (raw.length > 10000) {
-      return jsonResponse({ success: false, error: 'request_too_large' }, 413);
+      return jsonResponse({ success: false, error: 'request_too_large' }, 413, origin, requestOrigin);
     }
     data = JSON.parse(raw);
   } catch {
-    return jsonResponse({ success: false, error: 'invalid_request' }, 400);
+    return jsonResponse({ success: false, error: 'invalid_request' }, 400, origin, requestOrigin);
   }
 
   const email = typeof data.email === 'string' ? data.email.trim() : '';
@@ -49,15 +62,15 @@ async function submitInquiry(request, env) {
   const website = typeof data.website === 'string' ? data.website.trim() : '';
 
   // Quietly discard automated submissions caught by the hidden honeypot.
-  if (website) return jsonResponse({ success: true });
+  if (website) return jsonResponse({ success: true }, 200, origin, requestOrigin);
   if (!validEmail(email) || !validPhone(phone)) {
-    return jsonResponse({ success: false, error: 'email_and_phone_required' }, 400);
+    return jsonResponse({ success: false, error: 'email_and_phone_required' }, 400, origin, requestOrigin);
   }
   if (message.length > 2000) {
-    return jsonResponse({ success: false, error: 'message_too_long' }, 400);
+    return jsonResponse({ success: false, error: 'message_too_long' }, 400, origin, requestOrigin);
   }
   if (!env.EMAIL || typeof env.EMAIL.send !== 'function') {
-    return jsonResponse({ success: false, error: 'email_service_unavailable' }, 503);
+    return jsonResponse({ success: false, error: 'email_service_unavailable' }, 503, origin, requestOrigin);
   }
 
   const text = [
@@ -78,7 +91,7 @@ async function submitInquiry(request, env) {
       subject: 'New Voya website inquiry / 网站咨询',
       text
     });
-    return jsonResponse({ success: true });
+    return jsonResponse({ success: true }, 200, origin, requestOrigin);
   } catch (error) {
     const detail = String(error?.message || 'unknown')
       .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[email]')
@@ -89,7 +102,7 @@ async function submitInquiry(request, env) {
       code: typeof error?.code === 'string' ? error.code : null,
       detail
     });
-    return jsonResponse({ success: false, error: 'email_not_sent' }, 502);
+    return jsonResponse({ success: false, error: 'email_not_sent' }, 502, origin, requestOrigin);
   }
 }
 
@@ -97,10 +110,15 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/api/inquiry') {
-      if (request.method !== 'POST') {
-        return jsonResponse({ success: false, error: 'method_not_allowed' }, 405);
+      const origin = request.headers.get('Origin');
+      if (request.method === 'OPTIONS') {
+        const { headers } = corsHeaders(origin, url.origin);
+        return new Response(null, { status: 204, headers });
       }
-      return submitInquiry(request, env);
+      if (request.method !== 'POST') {
+        return jsonResponse({ success: false, error: 'method_not_allowed' }, 405, origin, url.origin);
+      }
+      return submitInquiry(request, env, origin, url.origin);
     }
     return env.ASSETS.fetch(request);
   }
