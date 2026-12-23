@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
       submit.setAttribute('aria-busy', 'true');
       note.textContent = document.documentElement.lang.toLowerCase().startsWith('en') ? 'Sending your inquiry…' : '正在提交咨询…';
       try {
-        const response = await fetch('/api/inquiry', {
+        const response = await fetch('https://api.voyayouthexchange.com/api/inquiry', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({ email, phone, message, website: String(values.get('website') || '') })
