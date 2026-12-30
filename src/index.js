@@ -35,6 +35,10 @@ function validPhone(value) {
   return /^[+()0-9 .-]{6,30}$/.test(value) && digits.length >= 7 && digits.length <= 15;
 }
 
+function validWechat(value) {
+  return /^[A-Za-z0-9_-]{5,30}$/.test(value) && /[A-Za-z]/.test(value);
+}
+
 async function submitInquiry(request, env, origin, requestOrigin) {
   if (origin && !(ALLOWED_ORIGINS.has(origin) || origin === requestOrigin)) {
     return jsonResponse({ success: false, error: 'invalid_origin' }, 403, origin, requestOrigin);
@@ -63,8 +67,9 @@ async function submitInquiry(request, env, origin, requestOrigin) {
 
   // Quietly discard automated submissions caught by the hidden honeypot.
   if (website) return jsonResponse({ success: true }, 200, origin, requestOrigin);
-  if (!validEmail(email) || !validPhone(phone)) {
-    return jsonResponse({ success: false, error: 'email_and_phone_required' }, 400, origin, requestOrigin);
+  const isWechat = !validPhone(phone) && validWechat(phone);
+  if (!validEmail(email) || (!validPhone(phone) && !isWechat)) {
+    return jsonResponse({ success: false, error: 'email_and_contact_required' }, 400, origin, requestOrigin);
   }
   if (message.length > 2000) {
     return jsonResponse({ success: false, error: 'message_too_long' }, 400, origin, requestOrigin);
@@ -73,11 +78,13 @@ async function submitInquiry(request, env, origin, requestOrigin) {
     return jsonResponse({ success: false, error: 'email_service_unavailable' }, 503, origin, requestOrigin);
   }
 
+  const contactLabel = isWechat ? 'WeChat ID / 微信号' : 'Phone / 电话';
   const text = [
     'New inquiry from the Voya Youth Exchange website',
     '',
     `Email: ${email}`,
-    `Phone: ${phone}`,
+    `Contact method: ${contactLabel}`,
+    `${isWechat ? 'WeChat ID' : 'Phone'}: ${phone}`,
     '',
     'Question / notes:',
     message || '(not provided)'

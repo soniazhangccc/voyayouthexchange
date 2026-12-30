@@ -20,9 +20,9 @@
 <div class="inquiry-contact"><h2>Contact us directly</h2><a href="mailto:sonia@voyayouthexchange.com">sonia@voyayouthexchange.com</a><a href="mailto:eric@voyayouthexchange.com">eric@voyayouthexchange.com</a><a href="tel:+8618217037562">+86 182 1703 7562</a></div>
 </div>
 <form class="inquiry-form" id="inquiry-form" data-inquiry-form action="/api/inquiry" method="post">
-<div class="inquiry-form-head"><h2>Tell us about your plans</h2><p>Email and phone are required. Add your program interest, expected departure time, and a convenient time for a call to help us prepare.</p></div>
+<div class="inquiry-form-head"><h2>Tell us about your plans</h2><p>Email is required, along with either a phone number or a WeChat ID. Add your program interest, expected departure time, and a convenient time for a call to help us prepare.</p></div>
 <label>Email <span>*</span><input name="email" type="email" autocomplete="email" maxlength="160" required placeholder="name@example.com"></label>
-<label>Phone number <span>*</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" minlength="6" maxlength="30" pattern="[+()0-9 .-]{6,30}" required placeholder="For example: +1 555 123 4567"></label>
+<label>Phone number / WeChat ID <span>*</span><input name="phone" type="text" autocomplete="tel" maxlength="30" required placeholder="For example: +1 555 123 4567 or your_wechat_id"></label>
 <label>Your plans and questions (optional)<textarea name="message" rows="4" maxlength="2000" placeholder="For example: ITP internship; planning to depart in spring 2027; weekdays after 7 pm China time work for a call. You can also add your main question. Please do not include passport numbers or other sensitive details."></textarea></label>
 <label class="inquiry-trap" aria-hidden="true">Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label>
 <button class="button inquiry-submit" type="submit">Send inquiry <span>↗</span></button>

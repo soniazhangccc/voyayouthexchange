@@ -1,3 +1,14 @@
+function isValidEmail(value) {
+  return value.length <= 254 && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(value);
+}
+function isValidPhone(value) {
+  const digits = value.replace(/\D/g, '');
+  return /^[+()0-9 .-]{6,30}$/.test(value) && digits.length >= 7 && digits.length <= 15;
+}
+function isValidWechat(value) {
+  return /^[A-Za-z0-9_-]{5,30}$/.test(value) && /[A-Za-z]/.test(value);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.navlinks');
@@ -25,12 +36,23 @@ document.addEventListener('DOMContentLoaded', () => {
       const submit = form.querySelector('[type="submit"]');
       const emailField = form.elements.namedItem('email');
       const phoneField = form.elements.namedItem('phone');
-      if (!email || !phone) {
+      const isEnglish = document.documentElement.lang.toLowerCase().startsWith('en');
+      const emailOk = isValidEmail(email);
+      const contactOk = isValidPhone(phone) || isValidWechat(phone);
+      if (!emailOk || !contactOk) {
         note.classList.add('is-error');
-        note.textContent = document.documentElement.lang.toLowerCase().startsWith('en')
-          ? 'Please provide both your email address and phone number.'
-          : '请同时填写邮箱和手机号，才能提交咨询。';
-        (!email ? emailField : phoneField).focus();
+        note.textContent = isEnglish
+          ? (emailOk
+              ? 'Please enter a valid phone number (7–15 digits) or WeChat ID (5–30 letters, numbers, _ or -).'
+              : 'Please enter a valid email address and either a phone number or WeChat ID.')
+          : (emailOk
+              ? '请填写有效的手机号（7–15 位数字）或微信号（5–30 位字母、数字、下划线或连字符）。'
+              : '请填写有效邮箱，并在手机号或微信号中填写一项。');
+        if (emailOk) emailField.removeAttribute('aria-invalid');
+        else emailField.setAttribute('aria-invalid', 'true');
+        if (contactOk) phoneField.removeAttribute('aria-invalid');
+        else phoneField.setAttribute('aria-invalid', 'true');
+        (!emailOk ? emailField : phoneField).focus();
         return;
       }
       emailField.removeAttribute('aria-invalid');
